@@ -1,0 +1,17 @@
+
+$ cat > .gitignore << 'EOF'
+audios/
+videos/
+transcripts/
+unused/
+embedding.joblib
+response.txt
+prompt.txt
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+.ipynb_checkpoints/
+.DS_Store
+EOF
