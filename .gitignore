@@ -4,6 +4,9 @@ audios/
 videos/
 transcripts/
 unused/
+new_transcripts/
+config.py
+tempCodeRunnerFile.py
 embedding.joblib
 response.txt
 prompt.txt

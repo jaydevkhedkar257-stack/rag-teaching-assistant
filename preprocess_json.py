@@ -20,9 +20,9 @@ def create_embeddings(text_list):
 
 my_dicts = [] # * list of all dicts chunks
 chunk_id = 0 # * id for each embedding/chunk
-path = os.listdir('transcripts')
+path = os.listdir('new_transcripts')
 for json_file in path:
-    with open(f"transcripts/{json_file}", 'r', encoding="utf-8") as f:
+    with open(f"new_transcripts/{json_file}", 'r', encoding="utf-8") as f:
         chunks = json.load(f)['segments']
     print(f"Creating Embeddings for {json_file[:-5]}")
     embeddings = create_embeddings([c['text'] for c in chunks]) # * list instead of single text at a time, for speed

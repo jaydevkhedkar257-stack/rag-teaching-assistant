@@ -1,8 +1,12 @@
 from sklearn.metrics.pairwise import cosine_similarity
 import numpy as np
-import pandas as pd
 import joblib
 import requests
+from openai import OpenAI
+from config import api_key
+
+# ! For future work
+# ! client = OpenAI(api_key=api_key)
 
 def create_embeddings(text_list):
     # note: read ollama's docs https://github.com/ollama/ollama/blob/main/docs/api.md#generate-embeddings
@@ -24,6 +28,16 @@ def inference(prompt):
 
     response = r.json()["response"]
     return response
+
+# note: For future work
+def inference_openai(prompt):
+    print("Thinking...")
+    response = client.responses.create(
+    model="gpt-5",
+    input=prompt,
+    )
+
+    return response.output_text
 
 # note: joblib is used for storing ML file but we can use it to store pandas dataframe as well
 # * load the dataframe
@@ -60,6 +74,10 @@ with open("prompt.txt", "w", encoding="utf-8") as f:
     
 response = inference(prompt)
 print(response)
+
+# ! For future work
+# ! response = inference_openai(prompt)
+# ! print(response)
 
 with open("response.txt", "w", encoding="utf-8") as f:
     f.write(response)
